@@ -1,0 +1,12 @@
+name: Windows help regression
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test help launcher without the CPU module
+        shell: powershell
+        run: .\tests\test-help.ps1
